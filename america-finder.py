@@ -816,103 +816,43 @@ def extract_emails_from_url(url):
 #  ПОИСК ЧЕРЕЗ GEMINI AI
 # ══════════════════════════════════════════════════════
 
+_gemini_unavailable_slots = set()
+
 def search_gemini_leads(query):
-    """Поиск компаний через Gemini AI с 3 альтернативными ключами и round-robin"""
-    api_keys = [GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_6]
-    valid_keys = [k for k in api_keys if k]
-    
-    if not valid_keys:
-        return []
-    
-    # Round-robin: выбираем ключ по очереди для распределения нагрузки
-    import random
-    api_key = random.choice(valid_keys)
-    
-    try:
-        genai.configure(api_key=api_key)
-        models_to_try = ['gemini-3.1-flash-lite', 'gemini-1.5-flash', 'gemini-pro']
-        
-        for model_name in models_to_try:
-            try:
-                model = genai.GenerativeModel(model_name)
-                # Быстрая проверка доступности
-                model.generate_content("test", generation_config={"max_output_tokens": 1})
-                log.info(f'     [Gemini AI] модель: {model_name}')
-                
-                prompt = f"""
-                Find 5-10 US companies that are hiring for: {query}
-                
-                Return ONLY a JSON array with this format:
-                [
-                    {{
-                        "name": "Company Name",
-                        "website": "https://example.com"
-                    }}
-                ]
-                
-                Focus on companies in: startups, AI, technology, software development, QA, DevOps.
-                """
-                
-                response = model.generate_content(prompt, generation_config={"max_output_tokens": 2000})
-                text = response.text
-                
-                # Извлечение JSON из ответа
-                json_match = re.search(r'\[.*\]', text, re.DOTALL)
-                if json_match:
-                    json_str = json_match.group(0)
-                    companies = json_module.loads(json_str)
-                    return companies
-                
-            except Exception as ex:
-                log.warning(f'Gemini {model_name} error: {ex}')
-                continue
-                
-    except Exception as ex:
-        log.warning(f'Gemini API key error: {ex}')
-        # Пробуем остальные ключи если первый не сработал
-        for fallback_key in valid_keys:
-            if fallback_key != api_key:
-                try:
-                    genai.configure(api_key=fallback_key)
-                    models_to_try = ['gemini-3.1-flash-lite', 'gemini-1.5-flash', 'gemini-pro']
-                    
-                    for model_name in models_to_try:
-                        try:
-                            model = genai.GenerativeModel(model_name)
-                            model.generate_content("test", generation_config={"max_output_tokens": 1})
-                            log.info(f'     [Gemini AI fallback] модель: {model_name}')
-                            
-                            prompt = f"""
-                            Find 5-10 US companies that are hiring for: {query}
-                            
-                            Return ONLY a JSON array with this format:
-                            [
-                                {{
-                                    "name": "Company Name",
-                                    "website": "https://example.com"
-                                }}
-                            ]
-                            
-                            Focus on companies in: startups, AI, technology, software development, QA, DevOps.
-                            """
-                            
-                            response = model.generate_content(prompt, generation_config={"max_output_tokens": 2000})
-                            text = response.text
-                            
-                            json_match = re.search(r'\[.*\]', text, re.DOTALL)
-                            if json_match:
-                                json_str = json_match.group(0)
-                                companies = json_module.loads(json_str)
-                                return companies
-                            
-                        except Exception as ex2:
-                            log.warning(f'Gemini fallback {model_name} error: {ex2}')
-                            continue
-                            
-                except Exception as ex2:
-                    log.warning(f'Gemini fallback key error: {ex2}')
-                    continue
-    
+    """Use each configured slot at most once per query; no probe calls."""
+    slots = (GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_6)
+    model_name = "gemini-3.1-flash-lite"
+    prompt = (
+        f"Find 5-10 US companies hiring for: {query}. "
+        "Return only a JSON array with name and official website. "
+        "Focus on startups, AI, technology, software development, QA, and DevOps."
+    )
+    seen = set()
+    for slot, key in enumerate(slots, 1):
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        if slot in _gemini_unavailable_slots:
+            continue
+        try:
+            genai.configure(api_key=key)
+            response = genai.GenerativeModel(model_name).generate_content(
+                prompt,
+                generation_config={"max_output_tokens": 2000},
+                request_options={"timeout": 20, "retry": None},
+            )
+            match = re.search(r'\[.*\]', response.text, re.DOTALL)
+            if not match:
+                return []
+            result = json_module.loads(match.group(0))
+            return result if isinstance(result, list) else []
+        except Exception as error:
+            status = getattr(error, "code", None)
+            if status in (401, 403, 404, 429):
+                _gemini_unavailable_slots.add(slot)
+            # Do not log full SDK errors or key-related metadata.
+            log.warning("Gemini slot %d unavailable (%s); continuing with available sources",
+                        slot, status if isinstance(status, int) else type(error).__name__)
     return []
 
 # ══════════════════════════════════════════════════════
