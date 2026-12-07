@@ -17,7 +17,8 @@ import time
 import logging
 import json as json_module
 from bs4 import BeautifulSoup
-from datetime import datetime
+from datetime import date, datetime, timezone
+from functools import lru_cache
 import gspread
 from google.oauth2.service_account import Credentials
 import google.generativeai as genai
@@ -44,6 +45,9 @@ GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 GEMINI_API_KEY_2 = os.environ.get('GEMINI_API_KEY_2', '')
 GEMINI_API_KEY_6 = os.environ.get('GEMINI_API_KEY_6', '')
 HUNTER_API_KEY = os.environ.get('HUNTER_API_KEY', '')
+DAILY_PAIR_LIMIT = 32
+SEARCH_BUDGET_SECONDS = 30 * 60
+GEMINI_REQUEST_OPTIONS = {"timeout": 20, "retry": None}
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -362,7 +366,7 @@ def search_gemini_leads(category, location, num=40):
         for m_name in models_to_try:
             try:
                 model = genai.GenerativeModel(m_name)
-                model.generate_content("test", generation_config={"max_output_tokens": 1})
+                model.generate_content("test", generation_config={"max_output_tokens": 1}, request_options=GEMINI_REQUEST_OPTIONS)
                 log.info(f"     [Gemini AI] модель: {m_name}")
                 break
             except Exception as e:
@@ -381,7 +385,7 @@ def search_gemini_leads(category, location, num=40):
             "No explanations, just the JSON."
         )
         
-        response = model.generate_content(prompt, generation_config={"max_output_tokens": 2000})
+        response = model.generate_content(prompt, generation_config={"max_output_tokens": 2000}, request_options=GEMINI_REQUEST_OPTIONS)
         text = response.text.strip()
         
         # Извлекаем JSON из ответа
@@ -414,7 +418,7 @@ def search_gemini_leads(category, location, num=40):
                     for m_name in models_to_try:
                         try:
                             model = genai.GenerativeModel(m_name)
-                            model.generate_content("test", generation_config={"max_output_tokens": 1})
+                            model.generate_content("test", generation_config={"max_output_tokens": 1}, request_options=GEMINI_REQUEST_OPTIONS)
                             log.info(f"     [Gemini AI fallback] модель: {m_name}")
                             break
                         except:
@@ -429,7 +433,7 @@ def search_gemini_leads(category, location, num=40):
                             "No explanations, just the JSON."
                         )
                         
-                        response = model.generate_content(prompt, generation_config={"max_output_tokens": 2000})
+                        response = model.generate_content(prompt, generation_config={"max_output_tokens": 2000}, request_options=GEMINI_REQUEST_OPTIONS)
                         text = response.text.strip()
                         
                         json_match = re.search(r'\[.*\]', text, re.DOTALL)
@@ -668,14 +672,25 @@ def scrape_ferias_valencia(category):
 #  MAIN LOOP
 # ══════════════════════════════════════════════════════
 
+def daily_pairs(categories, locations, today: date, limit=DAILY_PAIR_LIMIT):
+    """Visit a different contiguous slice daily, covering the whole grid over time."""
+    pairs = [(category, location) for location in locations for category in categories]
+    size = min(limit, len(pairs))
+    if size <= 0:
+        return []
+    start = today.toordinal() * size % len(pairs)
+    return [pairs[(start + offset) % len(pairs)] for offset in range(size)]
+
+
 def main():
+    deadline = time.monotonic() + SEARCH_BUDGET_SECONDS
     log.info('🇪🇸 Spain Export Job Finder — запуск')
     log.info(f'Керамических категорий: {len(CERAMIC_CATEGORIES)}')
     log.info(f'Экспортных категорий: {len(EXPORT_CATEGORIES)}')
     log.info(f'Локаций: {len(LOCATIONS)}')
-    
+
     sheet = get_sheet()
-    
+
     # Загружаем существующие emails
     local_existing_emails = set()
     if sheet:
@@ -687,135 +702,139 @@ def main():
             log.info(f'Загружено существующих email: {len(local_existing_emails)}')
         except Exception as e:
             log.error(f'Ошибка загрузки существующих email: {e}')
-    
+
     total = 0
     processed_domains = set()
-    
+
     # Статический список убран - уже обработан ранее
     log.info('Статический список пропущен - уже обработан ранее')
-    
-    # Объединяем все категории
-    all_categories = CERAMIC_CATEGORIES + EXPORT_CATEGORIES
-    
-    for category in all_categories:
-        for location in LOCATIONS:
-            log.info(f'\n🔍 Категория: {category}')
-            log.info(f'📍 Локация: {location}')
-            
-            candidates = []
-            
-            # Google Search (с локацией)
-            w_res = search_google_web(category, location)
-            candidates.extend(w_res)
-            
-            # Google Search (без локации - больше результатов)
-            w_res2 = search_google_web(category, "Spain")
-            candidates.extend(w_res2)
-            
-            # DuckDuckGo (с локацией)
-            d_res = search_duckduckgo(category, location)
-            candidates.extend(d_res)
-            
-            # DuckDuckGo (без локации)
-            d_res2 = search_duckduckgo(category, "Spain")
-            candidates.extend(d_res2)
-            
-            # ASCER (без локации - уже специфичен для Испании)
-            ascer_res = scrape_ascer(category)
-            candidates.extend(ascer_res)
-            
-            # Tile of Spain (без локации)
-            tos_res = scrape_tile_of_spain(category)
-            candidates.extend(tos_res)
-            
-            # Cevisama (без локации)
-            cev_res = scrape_ferias_valencia(category)
-            candidates.extend(cev_res)
-            
-            # Gemini fallback (всегда пытаемся)
-            g_res = search_gemini_leads(category, location)
-            candidates.extend(g_res)
-            
-            # Статический список убран - уже обработан ранее
-            
-            log.info(f"   Результаты: Web({len(w_res)}), Web2({len(w_res2)}), DDG({len(d_res)}), DDG2({len(d_res2)}), ASCER({len(ascer_res)}), ToS({len(tos_res)}), Cevisama({len(cev_res)}), Gemini({len(g_res)})")
-            
-            # Уникализация
-            unique = {}
-            for c in candidates:
-                n = c['name'].lower().strip()
-                if n not in unique:
-                    unique[n] = c
-            
-            log.info(f'   Уникальных: {len(unique)}')
-            
-            for name, company in unique.items():
-                log.info(f'   » {company["name"]} ({company.get("source")})')
-                email = company.get('email')
-                site = company.get('website')
-                
-                # Извлекаем домен
-                domain = None
-                if site and isinstance(site, str):
-                    try:
-                        domain = urlparse(site).netloc.lower().replace('www.', '')
-                    except:
-                        pass
-                
-                if domain and domain in processed_domains:
-                    log.info(f'     [!] Домен {domain} уже обрабатывался')
+
+    categories = CERAMIC_CATEGORIES + EXPORT_CATEGORIES
+    pairs = daily_pairs(categories, LOCATIONS, datetime.now(timezone.utc).date())
+    directory_candidates = []
+    for source in (scrape_ascer, scrape_tile_of_spain, scrape_ferias_valencia):
+        if time.monotonic() >= deadline:
+            break
+        directory_candidates.extend(source("directorio nacional"))
+
+    google_nationwide = lru_cache(maxsize=DAILY_PAIR_LIMIT)(search_google_web)
+    duck_nationwide = lru_cache(maxsize=DAILY_PAIR_LIMIT)(search_duckduckgo)
+    scanned = 0
+    for index, (category, location) in enumerate(pairs, 1):
+        if time.monotonic() >= deadline:
+            break
+        scanned = index
+        log.info(f'\n🔍 Категория: {category}')
+        log.info(f'📍 Локация: {location}')
+
+        candidates = []
+
+        # Google Search (с локацией)
+        w_res = search_google_web(category, location)
+        candidates.extend(w_res)
+
+        # Google Search (без локации - больше результатов)
+        w_res2 = google_nationwide(category, "Spain") if location.casefold() != "spain" else []
+        candidates.extend(w_res2)
+
+        # DuckDuckGo (с локацией)
+        d_res = search_duckduckgo(category, location)
+        candidates.extend(d_res)
+
+        # DuckDuckGo (без локации)
+        d_res2 = duck_nationwide(category, "Spain") if location.casefold() != "spain" else []
+        candidates.extend(d_res2)
+
+        # Provider directories have no category or location parameter in their URL.
+        # Their results were loaded once per run and are considered only once.
+        if index == 1:
+            candidates.extend(directory_candidates)
+
+        # Only ask Gemini when search and the directories yielded no candidates.
+        g_res = search_gemini_leads(category, location) if not candidates and time.monotonic() < deadline else []
+        candidates.extend(g_res)
+        log.info("Кандидатов для обработки: %s", len(candidates))
+
+        # Уникализация
+        unique = {}
+        for c in candidates:
+            n = c['name'].lower().strip()
+            if n not in unique:
+                unique[n] = c
+
+        log.info(f'   Уникальных: {len(unique)}')
+
+        for name, company in unique.items():
+            if time.monotonic() >= deadline:
+                break
+            log.info(f'   » {company["name"]} ({company.get("source")})')
+            email = company.get('email')
+            site = company.get('website')
+
+            # Извлекаем домен
+            domain = None
+            if site and isinstance(site, str):
+                try:
+                    domain = urlparse(site).netloc.lower().replace('www.', '')
+                except:
+                    pass
+
+            if domain and domain in processed_domains:
+                log.info(f'     [!] Домен {domain} уже обрабатывался')
+                continue
+
+            if domain:
+                processed_domains.add(domain)
+
+            # Проверяем существующий email
+            if email:
+                email = email.lower().strip()
+                if email in local_existing_emails:
+                    log.info(f'     [!] Email уже есть в таблице')
                     continue
-                
-                if domain:
-                    processed_domains.add(domain)
-                
-                # Проверяем существующий email
+
+            # Парсим сайт
+            if not email and site:
+                log.info(f'     Сайт: {site}')
+                if not check_site_exists(site):
+                    log.info(f'     [!] Сайт недоступен')
+                    continue
+                found = extract_emails_from_url(site)
+                if found:
+                    new_found = [e for e in found if e not in local_existing_emails]
+                    if new_found:
+                        email = new_found[0]
+                        log.info(f'     [OK] Email: {email}')
+
+            # Генерируем шаблоны
+            if not email and site:
+                common_emails = generate_common_emails(site)
+                if common_emails:
+                    new_common = [e for e in common_emails if e not in local_existing_emails]
+                    if new_common:
+                        email = new_common[0]
+                        log.info(f'     [OK] Email (шаблон): {email}')
+
+            # Hunter.io
+            if not email and site:
+                email = find_email_hunter(site, company['name'])
                 if email:
                     email = email.lower().strip()
                     if email in local_existing_emails:
-                        log.info(f'     [!] Email уже есть в таблице')
-                        continue
-                
-                # Парсим сайт
-                if not email and site:
-                    log.info(f'     Сайт: {site}')
-                    if not check_site_exists(site):
-                        log.info(f'     [!] Сайт недоступен')
-                        continue
-                    found = extract_emails_from_url(site)
-                    if found:
-                        new_found = [e for e in found if e not in local_existing_emails]
-                        if new_found:
-                            email = new_found[0]
-                            log.info(f'     [OK] Email: {email}')
-                
-                # Генерируем шаблоны
-                if not email and site:
-                    common_emails = generate_common_emails(site)
-                    if common_emails:
-                        new_common = [e for e in common_emails if e not in local_existing_emails]
-                        if new_common:
-                            email = new_common[0]
-                            log.info(f'     [OK] Email (шаблон): {email}')
-                
-                # Hunter.io
-                if not email and site:
-                    email = find_email_hunter(site, company['name'])
-                    if email:
-                        email = email.lower().strip()
-                        if email in local_existing_emails:
-                            log.info(f'     [!] Hunter email уже есть')
-                            email = None
-                        else:
-                            log.info(f'     [OK] Email (Hunter): {email}')
-                
-                if email:
-                    if add_company_to_sheet(sheet, email, local_existing_emails):
-                        total += 1
-                else:
-                    log.info('     [!] Email не найден')
-                time.sleep(1)
-    
+                        log.info(f'     [!] Hunter email уже есть')
+                        email = None
+                    else:
+                        log.info(f'     [OK] Email (Hunter): {email}')
+
+            if email:
+                if add_company_to_sheet(sheet, email, local_existing_emails):
+                    total += 1
+            else:
+                log.info('     [!] Email не найден')
+            time.sleep(1)
+
+    log.info("Проверено сочетаний: %s/%s; лимит времени достигнут: %s",
+             scanned, len(pairs), time.monotonic() >= deadline)
     log.info(f'\n✅ Завершено. Добавлено новых email: {total}')
 
 if __name__ == '__main__':
