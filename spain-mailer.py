@@ -96,18 +96,18 @@ EMAIL_BODY_HTML = """\
 
   <p>Me dirijo a usted para expresar mi interés en oportunidades como <strong>Sales Manager, Export Sales Manager, Jefe de Ventas, Jefe de Exportaciones, Director Comercial o Ejecutivo de Ventas</strong> en su empresa.</p>
 
-  <p>Con más de 20 años de experiencia demostrada en ventas mayoristas B2B y exportación, actualmente resido en Benicàssim, España, desde hace 4 años y estoy disponible para incorporarme de inmediato.</p>
+  <p>Empecé a trabajar en ventas en 1998. Tengo más de 20 años de experiencia comercial B2B, incluida la distribución mayorista de cerámica y el desarrollo de clientes en el noroeste de Rusia. Vivo en Benicàssim, España, y me interesa aplicar esa experiencia al desarrollo de distribuidores y a las ventas de exportación. Estoy disponible para incorporarme de inmediato.</p>
 
   <p>Estoy abierto tanto a <strong>posiciones de Sales Manager / Ejecutivo de Ventas</strong>, donde pueda participar directamente en el desarrollo de clientes y las ventas, como a posiciones de responsabilidad acordes con mi experiencia. Para mí son especialmente importantes un producto interesante, un mercado con potencial y la posibilidad de generar resultados comerciales reales para la empresa.</p>
 
   <div style="background:#f5f5f5;padding:16px 20px;border-left:4px solid #e87722;margin:20px 0">
     <h3 style="margin:0 0 12px 0;color:#1a1a2e">Por qué puedo aportar valor a su empresa:</h3>
     <ul style="margin:0;padding-left:20px">
-      <li><strong>Más de 20 años de experiencia en ventas mayoristas B2B</strong> con importantes fabricantes rusos (azulejos cerámicos y porcelánico)</li>
+      <li><strong>Más de 20 años de experiencia comercial B2B</strong> en distribución mayorista, incluida la cerámica y el gres porcelánico</li>
       <li><strong>Titulación de ingeniero en Sistemas Electrónicos</strong> — entiendo el producto y su componente técnico, no solo el proceso de ventas</li>
-      <li><strong>Conocimiento profundo de los mercados de Rusia y la CEI</strong> — puedo aportar valor en el desarrollo de las ventas de exportación</li>
+      <li><strong>Conocimiento del mercado del noroeste de Rusia</strong> y experiencia en desarrollo y gestión de carteras de clientes</li>
       <li><strong>Amplia red de contactos</strong> en los sectores de construcción, distribución y retail</li>
-      <li><strong>Experiencia demostrada en ventas de exportación</strong> y desarrollo de negocios internacionales</li>
+      <li><strong>Captación y fidelización de clientes B2B</strong> en distribución mayorista</li>
       <li><strong>Experiencia en IA y automatización</strong> — desarrollo proyectos automatizados utilizando herramientas modernas de IA. Entre ellos, he creado mi propio sistema de automatización para la búsqueda de empleo, completamente alojado en GitHub y ejecutado automáticamente mediante GitHub Actions. Esto demuestra mi capacidad para aprender rápidamente nuevas tecnologías, utilizarlas para resolver problemas comerciales prácticos y desarrollar proyectos complejos de forma autónoma</li>
       <li><strong>Experiencia en e-commerce</strong> — gestiono mis propias tiendas online (plitki-spb.ru, cersanit-spb.ru) con una base de datos de más de 3.000 contactos</li>
       <li><strong>Experiencia en formación de equipos comerciales</strong> y organización de ferias comerciales</li>
@@ -131,7 +131,7 @@ EMAIL_BODY_HTML = """\
 
   <div style="background:#1a1a2e;color:#fff;padding:16px 20px;border-radius:8px;margin-top:24px">
     <strong>Roman Novozhilov</strong><br>
-    Sales Manager / Export Sales — 20+ años de experiencia en ventas B2B y exportación<br><br>
+    Sales Manager / Export Sales — 20+ años en ventas B2B y distribución mayorista<br><br>
     📞 <a href="tel:+34605650553" style="color:#e87722">+34 605 650 553</a><br>
     📧 <a href="mailto:novorom@gmail.com" style="color:#e87722">novorom@gmail.com</a><br>
     🔗 <a href="https://www.linkedin.com/in/roman-novozhilov-b956b780/?locale=es-ES" style="color:#e87722">LinkedIn</a><br>
@@ -146,18 +146,18 @@ EMAIL_BODY_HTML = """\
 
   <p>I am writing to express my strong interest in opportunities as <strong>Sales Manager, Export Sales Manager, Sales Executive, Commercial Director, or Business Development Manager</strong> at your company.</p>
 
-  <p>With 20+ years of proven B2B wholesale sales and export experience, I have been residing in Benicàssim, Spain for 4 years, and ready to contribute to your company's international growth immediately.</p>
+  <p>I started my sales career in 1998. I have over 20 years of B2B sales experience, including wholesale ceramics distribution and customer development in northwest Russia. I’m based in Benicàssim, Spain, and looking to apply that experience to distributor development and export sales. I’m available to start immediately.</p>
 
   <p>I am open to both <strong>Sales Manager / Sales Executive</strong> positions where I can participate directly in client development and sales, as well as management positions appropriate to my experience. For me, an interesting product, a market with potential, and the opportunity to generate real commercial results for the company are especially important.</p>
 
   <div style="background:#f5f5f5;padding:16px 20px;border-left:4px solid #e87722;margin:20px 0">
     <h3 style="margin:0 0 12px 0;color:#1a1a2e">Why I Can Add Value to Your Company:</h3>
     <ul style="margin:0;padding-left:20px">
-      <li><strong>20+ years in B2B wholesale sales</strong> with major Russian manufacturers (ceramic tiles, porcelain)</li>
+      <li><strong>20+ years of B2B sales experience</strong> in wholesale distribution, including ceramic and porcelain tiles</li>
       <li><strong>Engineering degree in Electronic Systems</strong> — I understand the product, not just the sales pitch</li>
-      <li><strong>Deep knowledge of Russian/CIS markets</strong> — valuable for your export expansion</li>
+      <li><strong>Knowledge of the northwest Russian market</strong> and experience developing and managing customer accounts</li>
       <li><strong>Extensive network</strong> in construction, distribution, and retail sectors</li>
-      <li><strong>Proven export sales track record</strong> and international business development</li>
+      <li><strong>B2B customer acquisition and retention</strong> in wholesale distribution</li>
       <li><strong>AI & automation expertise</strong> — I build automated projects using AI assistants like Cascade (Devin IDE). This email you're reading is part of my job search automation project that lives entirely on GitHub and runs automatically via GitHub Actions. I wrote this automation system with AI assistance, demonstrating my ability to leverage cutting-edge AI tools for practical business solutions and showing proactivity in solving complex problems</li>
       <li><strong>E-commerce experience</strong> — running own online stores (plitki-spb.ru, cersanit-spb.ru) with 3,000+ contact database</li>
       <li><strong>Sales team training</strong> and trade show management experience</li>
@@ -181,7 +181,7 @@ EMAIL_BODY_HTML = """\
 
   <div style="background:#1a1a2e;color:#fff;padding:16px 20px;border-radius:8px;margin-top:24px">
     <strong>Roman Novozhilov</strong><br>
-    Sales Manager / Export Sales — 20+ years B2B Export Sales<br><br>
+    Sales Manager / Export Sales — 20+ years in B2B sales and wholesale distribution<br><br>
     📞 <a href="tel:+34605650553" style="color:#e87722">+34 605 650 553</a><br>
     📧 <a href="mailto:novorom@gmail.com" style="color:#e87722">novorom@gmail.com</a><br>
     🔗 <a href="https://www.linkedin.com/in/roman-novozhilov-b956b780/?locale=es-ES" style="color:#e87722">LinkedIn</a><br>
@@ -201,16 +201,16 @@ Estimado/a Responsable de Selección de Personal:
 
 Me dirijo a usted para expresar mi interés en oportunidades como Sales Manager, Export Sales Manager, Jefe de Ventas, Jefe de Exportaciones, Director Comercial o Ejecutivo de Ventas en su empresa.
 
-Con más de 20 años de experiencia demostrada en ventas mayoristas B2B y exportación, actualmente resido en Benicàssim, España, desde hace 4 años y estoy disponible para incorporarme de inmediato.
+Empecé a trabajar en ventas en 1998. Tengo más de 20 años de experiencia comercial B2B, incluida la distribución mayorista de cerámica y el desarrollo de clientes en el noroeste de Rusia. Vivo en Benicàssim, España, y me interesa aplicar esa experiencia al desarrollo de distribuidores y a las ventas de exportación. Estoy disponible para incorporarme de inmediato.
 
 Estoy abierto tanto a posiciones de Sales Manager / Ejecutivo de Ventas, donde pueda participar directamente en el desarrollo de clientes y las ventas, como a posiciones de responsabilidad acordes con mi experiencia. Para mí son especialmente importantes un producto interesante, un mercado con potencial y la posibilidad de generar resultados comerciales reales para la empresa.
 
 Por qué puedo aportar valor a su empresa:
-- Más de 20 años de experiencia en ventas mayoristas B2B con importantes fabricantes rusos (azulejos cerámicos y porcelánico)
+- Más de 20 años de experiencia comercial B2B en distribución mayorista, incluida la cerámica y el gres porcelánico
 - Titulación de ingeniero en Sistemas Electrónicos — entiendo el producto y su componente técnico, no solo el proceso de ventas
-- Conocimiento profundo de los mercados de Rusia y la CEI — puedo aportar valor en el desarrollo de las ventas de exportación
+- Conocimiento del mercado del noroeste de Rusia y experiencia en desarrollo y gestión de carteras de clientes
 - Amplia red de contactos en los sectores de construcción, distribución y retail
-- Experiencia demostrada en ventas de exportación y desarrollo de negocios internacionales
+- Captación y fidelización de clientes B2B en distribución mayorista
 - Experiencia en IA y automatización — desarrollo proyectos automatizados utilizando herramientas modernas de IA. Entre ellos, he creado mi propio sistema de automatización para la búsqueda de empleo, completamente alojado en GitHub y ejecutado automáticamente mediante GitHub Actions. Esto demuestra mi capacidad para aprender rápidamente nuevas tecnologías, utilizarlas para resolver problemas comerciales prácticos y desarrollar proyectos complejos de forma autónoma
 - Experiencia en e-commerce — gestiono mis propias tiendas online (plitki-spb.ru, cersanit-spb.ru) con una base de datos de más de 3.000 contactos
 - Experiencia en formación de equipos comerciales y organización de ferias comerciales
@@ -229,7 +229,7 @@ Estoy disponible para una entrevista presencial o por videoconferencia en el mom
 Puede consultar mi perfil de LinkedIn para conocer mi CV y experiencia profesional con más detalle. Estaré encantado de conversar sobre cómo mi experiencia y conocimientos pueden contribuir al crecimiento de las ventas y del negocio de exportación de su empresa.
 
 Roman Novozhilov
-Sales Manager / Export Sales — 20+ años de experiencia en ventas B2B y exportación
+Sales Manager / Export Sales — 20+ años en ventas B2B y distribución mayorista
 +34 605 650 553
 novorom@gmail.com
 LinkedIn: https://www.linkedin.com/in/roman-novozhilov-b956b780/?locale=es-ES
@@ -241,16 +241,16 @@ Dear Hiring Manager,
 
 I am writing to express my strong interest in opportunities as Sales Manager, Export Sales Manager, Sales Executive, Commercial Director, or Business Development Manager at your company.
 
-With 20+ years of proven B2B wholesale sales and export experience, I have been residing in Benicàssim, Spain for 4 years, and ready to contribute to your company's international growth immediately.
+I started my sales career in 1998. I have over 20 years of B2B sales experience, including wholesale ceramics distribution and customer development in northwest Russia. I’m based in Benicàssim, Spain, and looking to apply that experience to distributor development and export sales. I’m available to start immediately.
 
 I am open to both Sales Manager / Sales Executive positions where I can participate directly in client development and sales, as well as management positions appropriate to my experience. For me, an interesting product, a market with potential, and the opportunity to generate real commercial results for the company are especially important.
 
 Why I Can Add Value to Your Company:
-- 20+ years in B2B wholesale sales with major Russian manufacturers (ceramic tiles, porcelain)
+- 20+ years of B2B sales experience in wholesale distribution, including ceramic and porcelain tiles
 - Engineering degree in Electronic Systems — I understand the product, not just the sales pitch
-- Deep knowledge of Russian/CIS markets — valuable for your export expansion
+- Knowledge of the northwest Russian market and experience developing and managing customer accounts
 - Extensive network in construction, distribution, and retail sectors
-- Proven export sales track record and international business development
+- B2B customer acquisition and retention in wholesale distribution
 - AI & automation expertise — I build automated projects using AI assistants like Cascade (Devin IDE). This email you're reading is part of my job search automation project that lives entirely on GitHub and runs automatically via GitHub Actions. I wrote this automation system with AI assistance, demonstrating my ability to leverage cutting-edge AI tools for practical business solutions and showing proactivity in solving complex problems
 - E-commerce experience — running own online stores (plitki-spb.ru, cersanit-spb.ru) with 3,000+ contact database
 - Sales team training and trade show management experience
@@ -269,7 +269,7 @@ I am available for an in-person or video interview at your convenience and can s
 You can consult my LinkedIn profile to learn more about my CV and professional experience. I would be delighted to discuss how my experience and knowledge can contribute to the growth of sales and export business of your company.
 
 Roman Novozhilov
-Sales Manager / Export Sales — 20+ years B2B Export Sales
+Sales Manager / Export Sales — 20+ years in B2B sales and wholesale distribution
 +34 605 650 553
 novorom@gmail.com
 LinkedIn: https://www.linkedin.com/in/roman-novozhilov-b956b780/?locale=es-ES

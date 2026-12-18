@@ -99,15 +99,15 @@ EMAIL_BODY_HTML = """\
 
   <p>I am writing to express my interest in <strong>remote opportunities</strong> with your company in <strong>Sales, Business Development, AI, automation, software testing, QA, and related technology roles</strong>.</p>
 
-  <p>With <strong>20+ years of proven B2B wholesale sales, export, and international business development experience</strong>, I am currently based in Spain and looking for a remote opportunity with a US company. Since 2022, I have also been working independently on e-commerce, AI, automation, and technology-related projects, developing practical hands-on skills alongside my commercial background.</p>
+  <p>I started my sales career in 1998. I have over 20 years of B2B sales experience, including wholesale ceramics distribution and customer development in northwest Russia. I’m based in Spain and looking for a remote commercial role with a US company. Since 2022, I have also been working independently on e-commerce, AI, automation, and technology-related projects, developing practical hands-on skills alongside my commercial background.</p>
 
   <p>I am open to both <strong>Sales / Business Development positions</strong> and <strong>remote roles related to AI, automation, software testing, QA, and technology</strong>, particularly where my combination of business experience, technical background, and ability to work with modern AI tools can bring value.</p>
 
   <div style="background:#f5f5f5;padding:16px 20px;border-left:4px solid #e87722;margin:20px 0">
     <h3 style="margin:0 0 12px 0;color:#1a1a2e">Why I Can Add Value to Your Team:</h3>
     <ul style="margin:0;padding-left:20px">
-      <li><strong>20+ years of B2B wholesale sales and international business development</strong> with major manufacturers in ceramic tiles, porcelain, and construction materials</li>
-      <li><strong>Extensive export sales experience</strong> and deep knowledge of international markets, distributors, and B2B customer development</li>
+      <li><strong>20+ years of B2B sales experience</strong> in wholesale distribution, including ceramic tiles, porcelain, and building materials</li>
+      <li><strong>B2B account development and retention</strong> with wholesale customers in northwest Russia</li>
       <li><strong>Engineering degree in Electronic Systems</strong> — strong technical background and ability to understand complex products and technologies</li>
       <li><strong>Hands-on experience with AI and automation</strong> — building automated workflows and projects using modern AI tools and development environments</li>
       <li><strong>AI-assisted development experience</strong> — working with tools such as Claude, Cascade, Devin, Windsurf and GitHub Actions to build and automate practical projects</li>
@@ -147,7 +147,7 @@ EMAIL_BODY_HTML = """\
   <div style="background:#1a1a2e;color:#fff;padding:16px 20px;border-radius:8px;margin-top:24px">
     <strong>Roman Novozhilov</strong><br>
     Remote Sales / AI & Automation / QA & Software<br>
-    20+ years of B2B Sales & International Business Development<br><br>
+    20+ years in B2B sales and wholesale distribution<br><br>
     📞 <a href="tel:+34605650553" style="color:#e87722">+34 605 650 553</a><br>
     📧 <a href="mailto:novorom@gmail.com" style="color:#e87722">novorom@gmail.com</a><br>
     🔗 <a href="https://www.linkedin.com/in/roman-novozhilov-b956b780/?locale=en-US" style="color:#e87722">LinkedIn</a><br>
@@ -167,13 +167,13 @@ Dear Hiring Manager,
 
 I am writing to express my interest in remote opportunities with your company in Sales, Business Development, AI, automation, software testing, QA, and related technology roles.
 
-With 20+ years of proven B2B wholesale sales, export, and international business development experience, I am currently based in Spain and looking for a remote opportunity with a US company. Since 2022, I have also been working independently on e-commerce, AI, automation, and technology-related projects, developing practical hands-on skills alongside my commercial background.
+I started my sales career in 1998. I have over 20 years of B2B sales experience, including wholesale ceramics distribution and customer development in northwest Russia. I’m based in Spain and looking for a remote commercial role with a US company. Since 2022, I have also been working independently on e-commerce, AI, automation, and technology-related projects, developing practical hands-on skills alongside my commercial background.
 
 I am open to both Sales / Business Development positions and remote roles related to AI, automation, software testing, QA, and technology, particularly where my combination of business experience, technical background, and ability to work with modern AI tools can bring value.
 
 Why I Can Add Value to Your Team:
-- 20+ years of B2B wholesale sales and international business development with major manufacturers in ceramic tiles, porcelain, and construction materials
-- Extensive export sales experience and deep knowledge of international markets, distributors, and B2B customer development
+- 20+ years of B2B sales experience in wholesale distribution, including ceramic tiles, porcelain, and building materials
+- B2B account development and retention with wholesale customers in northwest Russia
 - Engineering degree in Electronic Systems — strong technical background and ability to understand complex products and technologies
 - Hands-on experience with AI and automation — building automated workflows and projects using modern AI tools and development environments
 - AI-assisted development experience — working with tools such as Claude, Cascade, Devin, Windsurf and GitHub Actions to build and automate practical projects
@@ -210,7 +210,7 @@ Best regards,
 
 Roman Novozhilov
 Remote Sales / AI & Automation / QA & Software
-20+ years of B2B Sales & International Business Development
+20+ years in B2B sales and wholesale distribution
 +34 605 650 553
 novorom@gmail.com
 LinkedIn: https://www.linkedin.com/in/roman-novozhilov-b956b780/?locale=en-US
